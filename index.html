@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mirror Life Watch — Tracking the biosecurity implications of synthetic mirror-life research. Authoritative, data-led coverage for researchers, policymakers, and science journalists.">
+<meta name="theme-color" content="#0d1b2a">
+<title>Mirror Life Watch — Biosecurity Tracking</title>
+<script data-goatcounter="https://mirrorlife.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root {
+    --bg-primary: #0d1b2a;
+    --bg-secondary: #111f30;
+    --bg-card: #152033;
+    --bg-card-hover: #1a2840;
+    --border: #1e3050;
+    --border-light: #243755;
+    --accent: #3d8bcd;
+    --accent-dim: #2a6fa8;
+    --accent-glow: rgba(61,139,205,0.15);
+    --amber: #e8a838;
+    --amber-dim: rgba(232,168,56,0.15);
+    --green: #3ab77a;
+    --green-dim: rgba(58,183,122,0.12);
+    --red: #e05555;
+    --red-dim: rgba(224,85,85,0.12);
+    --text-primary: #d4dde8;
+    --text-secondary: #8aa0b8;
+    --text-muted: #5a7290;
+    --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 56px;
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+  }
+  .nav-logo {
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--text-primary); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    display: block; padding: 0 0.85rem; height: 56px; line-height: 56px;
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.03em; font-weight: 500;
+    text-transform: uppercase; transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text-secondary); border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .mobile-menu {
+    display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 99;
+    background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; padding: 0.6rem 0;
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.85rem; border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* MAIN LAYOUT */
+  main { padding-top: 56px; }
+  section { padding: 4rem 1.5rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .container-wide { max-width: 1100px; margin: 0 auto; }
+
+  h1,h2,h3,h4 { font-weight: 600; line-height: 1.3; }
+  h2 { font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.4rem; }
+  p { color: var(--text-secondary); margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;
+    display: block;
+  }
+  .section-divider {
+    border: none; border-top: 1px solid var(--border); margin: 0;
+  }
+
+  /* HERO */
+  #hero {
+    background: linear-gradient(180deg, #091422 0%, var(--bg-primary) 100%);
+    padding: 5rem 1.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 800px 400px at 60% 0%, rgba(61,139,205,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-glow); border: 1px solid rgba(61,139,205,0.3);
+    color: var(--accent); font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 3px;
+    font-weight: 700; margin-bottom: 1.5rem;
+  }
+  #hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #eef3f8; margin-bottom: 0.75rem; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  #hero h1 span { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1.05rem; color: var(--text-secondary);
+    max-width: 600px; margin-bottom: 2.5rem; line-height: 1.7;
+  }
+  .hero-stat {
+    display: inline-block;
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem; border-radius: 4px; max-width: 680px;
+    margin-bottom: 2rem;
+  }
+  .hero-stat blockquote {
+    font-size: 1rem; color: var(--text-primary); line-height: 1.6;
+    font-style: italic;
+  }
+  .hero-stat .stat-source {
+    font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem; font-style: normal;
+  }
+  .hero-meta {
+    font-size: 0.8rem; color: var(--text-muted);
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    border-radius: 3px; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .badge-active { background: var(--green-dim); color: var(--green); border: 1px solid rgba(58,183,122,0.3); }
+  .badge-monitoring { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,168,56,0.3); }
+  .badge-none { background: rgba(90,114,144,0.15); color: var(--text-muted); border: 1px solid rgba(90,114,144,0.2); }
+  .badge-refused { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,85,85,0.3); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .card:hover { border-color: var(--border-light); background: var(--bg-card-hover); }
+
+  /* SCIENCE SECTION */
+  #science { background: var(--bg-secondary); }
+  .risk-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .risk-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1.25rem;
+  }
+  .risk-icon {
+    font-size: 1.5rem; margin-bottom: 0.5rem; display: block;
+  }
+  .risk-card h4 { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.4rem; }
+  .risk-card p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+
+  /* PAPER SECTION */
+  #paper { background: var(--bg-primary); }
+  .paper-meta {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .paper-meta .doi {
+    font-family: var(--mono); font-size: 0.82rem; color: var(--accent);
+  }
+  .paper-title {
+    font-size: 1.15rem; font-weight: 600; color: var(--text-primary);
+    margin: 0.5rem 0 0.75rem;
+  }
+  .paper-journal {
+    font-size: 0.85rem; color: var(--text-secondary);
+  }
+  .signatories-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.6rem; margin-top: 1rem;
+  }
+  .signatory {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.7rem 1rem;
+    display: flex; flex-direction: column; gap: 0.1rem;
+  }
+  .signatory .name { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+  .signatory .inst { font-size: 0.78rem; color: var(--text-muted); }
+  .signatory .notable { font-size: 0.72rem; color: var(--amber); font-weight: 600; }
+
+  /* TIMELINE */
+  #timeline { background: var(--bg-secondary); }
+  .timeline {
+    position: relative; margin-top: 2rem;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--border-light);
+  }
+  .tl-item {
+    position: relative; margin-bottom: 1.5rem; padding-left: 1.5rem;
+  }
+  .tl-item::before {
+    content: ''; position: absolute; left: -2.5rem; top: 0.45rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bg-secondary); border: 2px solid var(--border-light);
+  }
+  .tl-item.milestone::before {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+  .tl-date {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted);
+    margin-bottom: 0.15rem; display: block;
+  }
+  .tl-event { font-size: 0.9rem; color: var(--text-secondary); }
+  .tl-event strong { color: var(--text-primary); }
+  .tl-link { font-size: 0.78rem; margin-top: 0.2rem; display: block; }
+
+  /* RESEARCHERS */
+  #researchers { background: var(--bg-primary); }
+  .researchers-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .researcher-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1.25rem;
+  }
+  .researcher-card .r-name { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+  .researcher-card .r-inst { font-size: 0.78rem; color: var(--text-muted); margin: 0.1rem 0 0.5rem; }
+  .researcher-card .r-role { margin-bottom: 0.5rem; }
+  .researcher-card .r-bio { font-size: 0.83rem; color: var(--text-secondary); margin: 0; }
+
+  /* POLICY TRACKER */
+  #policy { background: var(--bg-secondary); }
+  .policy-table {
+    width: 100%; border-collapse: collapse; margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .policy-table th {
+    text-align: left; padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-muted); font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600;
+  }
+  .policy-table td {
+    padding: 0.85rem 1rem; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .policy-table tr:last-child td { border-bottom: none; }
+  .policy-table tr:hover td { background: var(--bg-card-hover); }
+  .policy-org { font-weight: 600; color: var(--text-primary); }
+  .policy-type { font-size: 0.75rem; color: var(--text-muted); }
+  .policy-action { color: var(--text-secondary); font-size: 0.83rem; }
+  .policy-date { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+
+  /* RESOURCES */
+  #resources { background: var(--bg-primary); }
+  .resource-category { margin-bottom: 2.5rem; }
+  .resource-category h3 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 1rem; font-weight: 700;
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+  }
+  .resource-item {
+    padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 0.5rem; align-items: start;
+  }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-title { font-size: 0.9rem; color: var(--text-primary); font-weight: 500; }
+  .resource-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .resource-link { font-size: 0.78rem; white-space: nowrap; padding-top: 0.2rem; }
+
+  /* ABOUT */
+  #about { background: var(--bg-secondary); }
+  .about-grid {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #091422; border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem; text-align: center;
+  }
+  footer p { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+  footer a { color: var(--text-muted); }
+
+  /* HIGHLIGHT BOXES */
+  .highlight-box {
+    background: var(--accent-glow); border: 1px solid rgba(61,139,205,0.25);
+    border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0;
+  }
+  .highlight-box p { margin: 0; font-size: 0.9rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #hero { padding: 4rem 1.25rem 3rem; }
+    #hero h1 { font-size: 1.8rem; }
+    section { padding: 3rem 1.25rem; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .signatories-grid { grid-template-columns: 1fr; }
+    .researchers-grid { grid-template-columns: 1fr; }
+    .policy-table { font-size: 0.78rem; }
+    .policy-table th, .policy-table td { padding: 0.6rem 0.75rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .resource-item { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 540px) {
+    .nav-inner { padding: 0 1rem; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    h2 { font-size: 1.35rem; }
+  }
+
+  /* SCROLL HIGHLIGHT */
+  .skip-link {
+    position: absolute; top: -100px; left: 1rem;
+    background: var(--accent); color: white; padding: 0.5rem 1rem;
+    border-radius: 4px; font-size: 0.85rem; z-index: 200;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 1rem; }
+</style>
+</head>
+<body>
+
+<a href="#science" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="dot"></span>
+      Mirror Life Watch
+    </a>
+    <ul class="nav-links">
+      <li><a href="#science">The Science</a></li>
+      <li><a href="#paper">2024 Warning</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#researchers">Researchers</a></li>
+      <li><a href="#policy">Policy Tracker</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#science" onclick="closeMobile()">The Science</a>
+  <a href="#paper" onclick="closeMobile()">2024 Warning</a>
+  <a href="#timeline" onclick="closeMobile()">Timeline</a>
+  <a href="#researchers" onclick="closeMobile()">Researchers</a>
+  <a href="#policy" onclick="closeMobile()">Policy Tracker</a>
+  <a href="#resources" onclick="closeMobile()">Resources</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-tag">Biosecurity Intelligence</div>
+    <h1><span>Mirror Life</span> Watch</h1>
+    <p class="hero-tagline">Tracking the biosecurity implications of synthetic mirror-life research — for researchers, policymakers, and science journalists.</p>
+
+    <div class="hero-stat">
+      <blockquote>
+        "Mirror organisms could cause pervasive lethal infections in a substantial fraction of plant and animal species, including humans — and once released, containment would be impossible."
+      </blockquote>
+      <p class="stat-source">— 38 scientists in <em>Science</em>, 12 December 2024, including 2 Nobel laureates &amp; synthetic biology pioneers who previously worked toward creating mirror life.</p>
+    </div>
+
+    <div class="hero-meta">
+      <span>📄 38 signatories · 2 Nobel laureates</span>
+      <span>🏛 UNESCO moratorium recommended · 2025</span>
+      <span>🕐 Last updated: 8 March 2026</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- THE SCIENCE -->
+<section id="science">
+  <div class="container">
+    <span class="section-label">Section 01</span>
+    <h2>The Science — What is mirror life?</h2>
+
+    <p>All known life on Earth is built from molecules with a specific three-dimensional orientation. Amino acids — the building blocks of proteins — exist as "left-handed" (L-form) molecules. Sugars, including the DNA backbone, are "right-handed" (D-form). This geometric property is called <strong>chirality</strong>, from the Greek word for hand. Just as a left hand and right hand are mirror images of each other but cannot be superimposed, chiral molecules come in two forms that are structurally identical but spatially reversed.</p>
+
+    <p>Mirror life refers to organisms built from the opposite chirality — D-amino acids and L-sugars — making them the precise mirror image of natural biology. Such organisms do not exist in nature. Their creation would require synthesising an entirely parallel biochemical system: mirror DNA, mirror RNA, mirror ribosomes, and mirror cell membranes. Researchers at Westlake University (formerly Tsinghua) have made systematic progress toward this goal since 2016, demonstrating mirror DNA polymerases, mirror PCR, and a mirror RNA polymerase. A functional mirror organism — if ever created — would represent a second, independent origin of life.</p>
+
+    <p>The central concern is not mirror molecules, which have beneficial applications in medicine (L-RNA aptamers are already in clinical trials; mirror peptide drugs are in development). The concern is mirror <em>organisms</em> — self-replicating entities capable of reproducing and spreading in the environment. The moratorium called for by 38 scientists in December 2024, and subsequently endorsed by UNESCO and multiple governments, targets organism creation specifically, not molecular research.</p>
+
+    <p>The technical pathway to mirror life is estimated to be 10–30 years away. The moratorium authors argue that governance frameworks must be established before that capability arrives — drawing explicit parallels with Asilomar (recombinant DNA, 1975) and the early CRISPR governance debates.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <span class="risk-icon">🛡</span>
+        <h4>Immune Evasion</h4>
+        <p>Immune systems evolved to recognise natural-chirality molecules. Pattern-recognition receptors would not detect mirror lipopolysaccharides or mirror peptidoglycan — mirror bacteria would be functionally invisible to innate immunity.</p>
+      </div>
+      <div class="risk-card">
+        <span class="risk-icon">🌿</span>
+        <h4>No Natural Predators</h4>
+        <p>No existing predator, phage, or ecological competitor has evolved to target opposite-chirality organisms. Mirror bacteria would face no natural competition from the existing biosphere.</p>
+      </div>
+      <div class="risk-card">
+        <span class="risk-icon">💊</span>
+        <h4>Antibiotic Resistance</h4>
+        <p>Most antibiotics target specific chiral structures. Mirror bacteria would be resistant to virtually all existing antibiotics. Medical countermeasures could not be developed fast enough to respond to an outbreak.</p>
+      </div>
+      <div class="risk-card">
+        <span class="risk-icon">♾</span>
+        <h4>Irreversibility</h4>
+        <p>Unlike mirror molecules, mirror organisms could reproduce and spread. Once released or escaped containment, the event would be irreversible at a planetary scale — a self-replicating risk with no recall mechanism.</p>
+      </div>
+      <div class="risk-card">
+        <span class="risk-icon">🌍</span>
+        <h4>Cross-Kingdom Threat</h4>
+        <p>The risk is not limited to human health. Mirror organisms could threaten animals, plants, and entire ecosystems — potentially seeding what researchers describe as a "second tree of life."</p>
+      </div>
+      <div class="risk-card">
+        <span class="risk-icon">⚖</span>
+        <h4>The Nuance</h4>
+        <p>Ting Zhu (Westlake University, Sep 2025) argues risks are theoretical and a blanket ban premature. The scientific consensus acknowledges uncertainty while concluding the precautionary case is strong enough to act now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 2024 WARNING -->
+<section id="paper">
+  <div class="container">
+    <span class="section-label">Section 02</span>
+    <h2>The 2024 Warning — The Landmark Paper</h2>
+
+    <div class="paper-meta">
+      <p class="doi">DOI: 10.1126/science.ads9158 &nbsp;|&nbsp; PubMed: 39666824</p>
+      <p class="paper-title">"Confronting risks of mirror life"</p>
+      <p class="paper-journal">
+        Katarzyna P. Adamala et al. (38 co-authors) &mdash;
+        <em>Science</em>, Vol. 386, Issue 6728, pp. 1351&ndash;1353 &mdash;
+        Published 12 December 2024
+      </p>
+      <br>
+      <a href="https://www.science.org/doi/10.1126/science.ads9158" target="_blank" rel="noopener">Read paper at Science.org &rarr;</a>
+      &nbsp;&nbsp;
+      <a href="https://www.science.org/stoken/author-tokens/ST-2327/full" target="_blank" rel="noopener">Open access version &rarr;</a>
+      &nbsp;&nbsp;
+      <a href="https://pubmed.ncbi.nlm.nih.gov/39666824/" target="_blank" rel="noopener">PubMed entry &rarr;</a>
+    </div>
+
+    <p>The paper, organised by David A. Relman (Stanford), concludes that the creation of mirror organisms poses risks "of sufficient concern to warrant an indefinite moratorium." Notably, several of the 38 signatories — including first author Katarzyna Adamala (University of Minnesota), George M. Church (Harvard), and Michael S. Kay (University of Utah) — had previously worked toward creating mirror life and reversed their position.</p>
+
+    <p>An accompanying 8-chapter technical report (DOI: 10.25740/cv716pj4036, Stanford Digital Repository) covers: introduction and scope, creation feasibility, further engineering pathways, biosecurity and biosafety, human health risks, medical countermeasures, risks to animals, risks to plants, and ecological consequences.</p>
+
+    <div class="highlight-box">
+      <p><strong>Key finding:</strong> 96 additional biotechnology experts signed a supporting statement (Rice University, February 2025), endorsing the paper's conclusions. The consensus has grown substantially since initial publication.</p>
+    </div>
+
+    <h3 style="margin-top:2rem; margin-bottom:1rem;">38 Signatories</h3>
+    <p>Including two Nobel laureates and leaders from synthetic biology, immunology, biosecurity, and evolutionary biology:</p>
+
+    <div class="signatories-grid">
+      <div class="signatory">
+        <span class="name">Katarzyna P. Adamala</span>
+        <span class="inst">University of Minnesota — synthetic biology</span>
+        <span class="notable">Lead author · formerly worked toward mirror life</span>
+      </div>
+      <div class="signatory">
+        <span class="name">Jack W. Szostak</span>
+        <span class="inst">University of Chicago — origin of life</span>
+        <span class="notable">Nobel Laureate, Physiology/Medicine 2009</span>
+      </div>
+      <div class="signatory">
+        <span class="name">Gregory Winter</span>
+        <span class="inst">MRC Laboratory of Molecular Biology</span>
+        <span class="notable">Nobel Laureate, Chemistry 2018</span>
+      </div>
+      <div class="signatory">
+        <span class="name">George M. Church</span>
+        <span class="inst">Harvard — synthetic biology pioneer</span>
+        <span class="notable">Reversed position · formerly worked toward mirror life</span>
+      </div>
+      <div class="signatory">
+        <span class="name">David A. Relman</span>
+        <span class="inst">Stanford — microbiology</span>
+        <span class="notable">Lead organiser of working group</span>
+      </div>
+      <div class="signatory">
+        <span class="name">J. Craig Venter</span>
+        <span class="inst">J. Craig Venter Institute</span>
+        <span class="notable">Synthetic genomics pioneer</span>
+      </div>
+      <div class="signatory">
+        <span class="name">Kevin M. Esvelt</span>
+        <span class="inst">MIT — biosecurity, gene drives</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Drew Endy</span>
+        <span class="inst">Stanford — bioengineering</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Ruslan Medzhitov</span>
+        <span class="inst">Yale / Howard Hughes — innate immunity</span>
+        <span class="notable">Leading immunologist</span>
+      </div>
+      <div class="signatory">
+        <span class="name">Thomas V. Inglesby</span>
+        <span class="inst">Johns Hopkins CCHS — biosecurity</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Michael S. Kay</span>
+        <span class="inst">University of Utah — mirror proteins</span>
+        <span class="notable">Reversed position · formerly worked toward mirror life</span>
+      </div>
+      <div class="signatory">
+        <span class="name">Richard E. Lenski</span>
+        <span class="inst">Michigan State — experimental evolution</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Mark M. Davis</span>
+        <span class="inst">Stanford — immunology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Yasmine Belkaid</span>
+        <span class="inst">NIH / Institut Pasteur — immunology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Petra Schwille</span>
+        <span class="inst">Max Planck Institute of Biochemistry</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Hiroaki Suga</span>
+        <span class="inst">University of Tokyo — chemical biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">John I. Glass</span>
+        <span class="inst">J. Craig Venter Institute — minimal cells</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Neal K. Devaraj</span>
+        <span class="inst">UC San Diego — synthetic biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Irene A. Chen</span>
+        <span class="inst">UCLA — origin of life</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Farren J. Isaacs</span>
+        <span class="inst">Yale — synthetic biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Yizhi Cai</span>
+        <span class="inst">University of Manchester — synthetic genomics</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Matthew W. Chang</span>
+        <span class="inst">National University of Singapore</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Deepa Agashe</span>
+        <span class="inst">NCBS, India — evolutionary biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Jaspreet Pannu</span>
+        <span class="inst">Stanford — biosecurity policy</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">James M. Tiedje</span>
+        <span class="inst">Michigan State — microbial ecology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Jonathan D.G. Jones</span>
+        <span class="inst">The Sainsbury Lab — plant immunity</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Nicholas J. Talbot</span>
+        <span class="inst">The Sainsbury Lab — fungal biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Wilmot G. James</span>
+        <span class="inst">Columbia — public health policy</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Timothy W. Hand</span>
+        <span class="inst">University of Pittsburgh — mucosal immunology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Matthew L. Nicotra</span>
+        <span class="inst">University of Pittsburgh — allorecognition</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Vaughn S. Cooper</span>
+        <span class="inst">University of Pittsburgh — evolutionary biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Daniela M.C. Bittencourt</span>
+        <span class="inst">Embrapa, Brazil — biosafety</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Chenli Liu</span>
+        <span class="inst">SIAT/CAS, China — synthetic biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Weiwen Zhang</span>
+        <span class="inst">Tianjin University, China — synthetic biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Xinguang Zhu</span>
+        <span class="inst">CAS, China — plant biology</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Jaspreet Pannu</span>
+        <span class="inst">Stanford — biosecurity policy</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Maria T. Zuber</span>
+        <span class="inst">MIT — former VP for Research</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">Sebastian B. Oehm</span>
+        <span class="inst">—</span>
+        <span class="notable"></span>
+      </div>
+      <div class="signatory">
+        <span class="name">James A. Smith</span>
+        <span class="inst">—</span>
+        <span class="notable"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <span class="section-label">Section 03</span>
+    <h2>Timeline of Key Events</h2>
+    <p>A chronological record of scientific milestones and policy developments, from the discovery of chirality to 2026.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <span class="tl-date">1860</span>
+        <p class="tl-event"><strong>Louis Pasteur</strong> conducts foundational work on molecular asymmetry — the first scientific exploration of chirality in biology and the conceptual basis for mirror life.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2016</span>
+        <p class="tl-event"><strong>Ting Zhu's group (Tsinghua University)</strong> synthesises a mirror-image DNA polymerase — the first demonstration of mirror genetic replication. (Wang et al., 2016)</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2017</span>
+        <p class="tl-event"><strong>Mirror-image PCR</strong> achieved by the Zhu lab — DNA amplification using mirror-chirality components. (Xu et al.; Jiang et al., 2017)</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2018</span>
+        <p class="tl-event"><strong>Mirror-image gene transcription</strong> demonstrated — mirror RNA produced from mirror DNA. (Liu &amp; Zhu, 2018)</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2019</span>
+        <p class="tl-event"><strong>Ting Zhu</strong> begins work toward a mirror-image ribosome — the key remaining step toward a fully functional mirror cell.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2020</span>
+        <p class="tl-event"><strong>Mirror-image 5S ribonucleoprotein complex</strong> assembled by the Zhu lab — a significant step toward a functional mirror ribosome. (Ling et al., 2020)</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2021</span>
+        <p class="tl-event"><strong>Mirror-image RNA polymerase</strong> synthesised. (Fan, Deng &amp; Zhu — <em>Nature Biotechnology</em> 39, 1548–1555)</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2022</span>
+        <p class="tl-event"><strong>Mirror-image T7 transcription</strong> of chirally inverted RNAs published in <em>Science</em>. (Xu &amp; Zhu — <em>Science</em> 378, 405–412)</p>
+        <a class="tl-link" href="https://www.science.org/doi/10.1126/science.add4149" target="_blank" rel="noopener">Science paper &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">~2023</span>
+        <p class="tl-event"><strong>David Relman (Stanford)</strong> begins organising a working group of scientists to assess the risks of mirror life.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <span class="tl-date">12 December 2024</span>
+        <p class="tl-event"><strong>"Confronting risks of mirror life"</strong> published in <em>Science</em>. 38 scientists — including 2 Nobel laureates — call for an indefinite moratorium on creating mirror organisms. Stanford technical report published simultaneously.</p>
+        <a class="tl-link" href="https://www.science.org/doi/10.1126/science.ads9158" target="_blank" rel="noopener">Science paper (DOI: 10.1126/science.ads9158) &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">December 2024</span>
+        <p class="tl-event">Major international media coverage: <em>New York Times</em>, <em>The Guardian</em>, <em>Nature</em>, <em>Scientific American</em>.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <span class="tl-date">January 2025</span>
+        <p class="tl-event"><strong>UK Government Office for Science</strong> convenes an expert roundtable — recommends "preventing the development of replicating mirror organisms."</p>
+        <a class="tl-link" href="https://www.gov.uk/government/publications/mirror-life" target="_blank" rel="noopener">UK Gov publication &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">February 2025</span>
+        <p class="tl-event"><strong>96 biotechnology experts</strong> sign a Rice University statement supporting the paper's conclusions — significantly broadening the expert consensus.</p>
+        <a class="tl-link" href="https://repository.rice.edu/server/api/core/bitstreams/03831782-2fe2-4b00-82ef-781e9c8a0353/content" target="_blank" rel="noopener">Rice statement &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">March 2025</span>
+        <p class="tl-event"><em>El País</em> reports several mirror-life researchers have "abandoned the dream" in light of the risk debate.</p>
+        <a class="tl-link" href="https://english.elpais.com/science-tech/2025-03-04/scientists-abandon-dream-of-creating-mirror-life-which-could-turn-into-a-nightmare.html" target="_blank" rel="noopener">El País report &rarr;</a>
+      </div>
+
+      <div class="tl-item milestone">
+        <span class="tl-date">June 2025</span>
+        <p class="tl-event"><strong>Paris Conference on Risks from Mirror Life</strong> at Institut Pasteur — the first international conference on the subject. Broad agreement that mirror organisms should not be created.</p>
+        <a class="tl-link" href="https://www.parismirrorlife.org/" target="_blank" rel="noopener">Conference website &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">July 2025</span>
+        <p class="tl-event"><strong>Germany's ZKBS</strong> (Central Commission for Biological Safety) issues formal statement: mirror biomolecule research may continue, but mirror bacteria pose serious risks warranting preventive action.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">September 2025</span>
+        <p class="tl-event"><strong>Ting Zhu</strong> (Westlake University) publishes commentary in <em>Nature</em>: "Mirror of the unknown: should research on mirror-image molecular biology be stopped?" — argues for nuance over a blanket ban. (<em>Nature</em> 645, 588–591)</p>
+        <a class="tl-link" href="https://www.nature.com/articles/d41586-025-02912-0" target="_blank" rel="noopener">Nature commentary &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">September 2025</span>
+        <p class="tl-event"><strong>Engineering and Safeguarding Synthetic Life 2025</strong> conference held in Manchester, UK.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">October 2025</span>
+        <p class="tl-event"><strong>Carnegie Endowment for International Peace</strong> publishes policy paper: "Prevention Beats Nonproliferation."</p>
+        <a class="tl-link" href="https://carnegieendowment.org/posts/2025/10/mirror-life-bacteria-risks-prevention" target="_blank" rel="noopener">Carnegie paper &rarr;</a>
+      </div>
+
+      <div class="tl-item milestone">
+        <span class="tl-date">2025</span>
+        <p class="tl-event"><strong>UNESCO International Bioethics Committee</strong> recommends a precautionary global moratorium on mirror organism creation.</p>
+        <a class="tl-link" href="https://unesdoc.unesco.org/ark:/48223/pf0000395064" target="_blank" rel="noopener">UNESCO document &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">2025</span>
+        <p class="tl-event"><strong>Alfred P. Sloan Foundation</strong> and <strong>Renaissance Philanthropy</strong> publicly refuse to fund research toward mirror organism creation.</p>
+        <a class="tl-link" href="https://www.renaissancephilanthropy.org/news-and-insights/why-we-wont-fund-research-towards-the-creation-of-mirror-organisms" target="_blank" rel="noopener">Renaissance Philanthropy statement &rarr;</a>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">January 2026</span>
+        <p class="tl-event"><strong>Bulletin of the Atomic Scientists</strong> cites mirror life as a contributing factor in pushing the 2026 Doomsday Clock closer to midnight. The <strong>Centre for Long-Term Resilience (CLTR)</strong> publishes a gap analysis of the mirror life evidence base.</p>
+        <a class="tl-link" href="https://www.longtermresilience.org/reports/gap-consolidation-of-the-mirror-life-evidence-base/" target="_blank" rel="noopener">CLTR gap analysis &rarr;</a>
+      </div>
+
+      <div class="tl-item milestone">
+        <span class="tl-date">February 2026</span>
+        <p class="tl-event"><strong>U.S. Congressional Research Service</strong> publishes briefing: "Mirror Life: Biosafety/Biosecurity Oversight Considerations" — the first formal US legislative body engagement with the issue.</p>
+        <a class="tl-link" href="https://www.congress.gov/crs-product/IF12883" target="_blank" rel="noopener">CRS briefing &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESEARCHERS -->
+<section id="researchers">
+  <div class="container">
+    <span class="section-label">Section 04</span>
+    <h2>Key Researchers</h2>
+    <p>Scientists central to both sides of the mirror life debate. All names verified against the primary research literature.</p>
+
+    <div class="researchers-grid">
+
+      <div class="researcher-card">
+        <p class="r-name">David A. Relman</p>
+        <p class="r-inst">Stanford University — Microbiology &amp; Immunology</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Lead organiser of the 2024 working group. Convened the 38-author collaboration and co-ordinated the technical risk assessment that accompanied the Science paper.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Katarzyna P. Adamala</p>
+        <p class="r-inst">University of Minnesota — Synthetic Biology</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">First author of the landmark Science paper. Had previously worked toward creating mirror life; reversed position based on risk assessment. Chair of the Build-a-Cell consortium.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">George M. Church</p>
+        <p class="r-inst">Harvard / Wyss Institute — Synthetic Biology</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Pioneer of synthetic genomics and genome engineering. Formerly worked toward mirror life; reversed position. One of the most cited scientists in the field.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Jack W. Szostak</p>
+        <p class="r-inst">University of Chicago — Origin of Life</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Nobel Laureate (Physiology/Medicine, 2009). Expert in the origin of life and early cellular evolution. Signatory of the 2024 Science paper.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Gregory Winter</p>
+        <p class="r-inst">MRC Laboratory of Molecular Biology</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Nobel Laureate (Chemistry, 2018) for phage display. Signatory of the 2024 Science paper, bringing cross-disciplinary credibility to the moratorium call.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Kevin M. Esvelt</p>
+        <p class="r-inst">MIT — Biosecurity &amp; Gene Drives</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Known for early gene drive work and subsequent pivot to biosecurity. Signatory of the 2024 paper; brought expertise in self-propagating biological systems.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Drew Endy</p>
+        <p class="r-inst">Stanford — Bioengineering</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Co-founder of the iGEM Foundation and a leading voice in synthetic biology governance. Signatory of the 2024 Science paper.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">J. Craig Venter</p>
+        <p class="r-inst">J. Craig Venter Institute</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Pioneer of synthetic genomics who led the first synthetic cell project. His signature on the moratorium paper carries significant weight in the field.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Michael S. Kay</p>
+        <p class="r-inst">University of Utah — Mirror Protein Chemistry</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Specialist in mirror peptide and protein chemistry for drug development. Formerly worked toward mirror life; reversed position upon completing the risk assessment.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Thomas V. Inglesby</p>
+        <p class="r-inst">Johns Hopkins Center for Health Security</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Director of the Johns Hopkins Center for Health Security. Brought established biosecurity policy expertise to the authorship group.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Ruslan Medzhitov</p>
+        <p class="r-inst">Yale / Howard Hughes Medical Institute</p>
+        <div class="r-role"><span class="badge badge-active">Pro-moratorium</span></div>
+        <p class="r-bio">Internationally recognised for foundational work on innate immunity. His involvement addresses the immune evasion risk — the core mechanism of mirror life danger.</p>
+      </div>
+
+      <div class="researcher-card">
+        <p class="r-name">Ting F. Zhu</p>
+        <p class="r-inst">Westlake University (formerly Tsinghua)</p>
+        <div class="r-role"><span class="badge badge-monitoring">Skeptical / Nuanced</span></div>
+        <p class="r-bio">The world's leading mirror biology experimentalist. Has made every major technical advance since 2016. Published a Nature commentary (Sep 2025) arguing for nuance — risks are theoretical and a blanket ban is premature. Does not advocate creating mirror organisms.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- POLICY TRACKER -->
+<section id="policy">
+  <div class="container-wide">
+    <span class="section-label">Section 05</span>
+    <h2>Policy Tracker</h2>
+    <p>Institutional positions on mirror organism creation. Updated as new statements emerge.</p>
+
+    <table class="policy-table">
+      <thead>
+        <tr>
+          <th>Institution</th>
+          <th>Type</th>
+          <th>Position / Action</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <p class="policy-org">UNESCO International Bioethics Committee</p>
+            <a href="https://unesdoc.unesco.org/ark:/48223/pf0000395064" target="_blank" rel="noopener" style="font-size:0.75rem">View document &rarr;</a>
+          </td>
+          <td><span class="policy-type">Multilateral</span></td>
+          <td><p class="policy-action">Recommends precautionary global moratorium on mirror organism creation. Explicitly distinguishes mirror molecules (permitted) from mirror organisms (prohibited).</p></td>
+          <td><span class="badge badge-active">Moratorium</span></td>
+          <td><span class="policy-date">2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">UK Government Office for Science</p>
+            <a href="https://www.gov.uk/government/publications/mirror-life" target="_blank" rel="noopener" style="font-size:0.75rem">View publication &rarr;</a>
+          </td>
+          <td><span class="policy-type">Government</span></td>
+          <td><p class="policy-action">Expert roundtable recommends "preventing the development of replicating mirror organisms." First major government body to formally engage with the issue.</p></td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><span class="policy-date">Jan 2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">U.S. Congressional Research Service</p>
+            <a href="https://www.congress.gov/crs-product/IF12883" target="_blank" rel="noopener" style="font-size:0.75rem">View briefing &rarr;</a>
+          </td>
+          <td><span class="policy-type">Government / Legislative</span></td>
+          <td><p class="policy-action">Published briefing: "Mirror Life: Biosafety/Biosecurity Oversight Considerations." First formal US legislative body engagement. Informational — no binding recommendation yet.</p></td>
+          <td><span class="badge badge-monitoring">Monitoring</span></td>
+          <td><span class="policy-date">Feb 2026</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Germany — ZKBS</p>
+            <p class="policy-type">Central Commission for Biological Safety</p>
+          </td>
+          <td><span class="policy-type">Government Regulatory</span></td>
+          <td><p class="policy-action">Issued formal statement: mirror biomolecule research should continue; mirror bacteria pose serious risks. Distinction between molecular and organism-level work explicitly endorsed.</p></td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><span class="policy-date">Jul 2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Institut Pasteur / Paris Conference</p>
+            <a href="https://www.parismirrorlife.org/" target="_blank" rel="noopener" style="font-size:0.75rem">Conference site &rarr;</a>
+          </td>
+          <td><span class="policy-type">International Science</span></td>
+          <td><p class="policy-action">First international conference on mirror life risks. Broad agreement reached that mirror organisms should not be created. Hosted by Institut Pasteur, Paris.</p></td>
+          <td><span class="badge badge-active">Concluded</span></td>
+          <td><span class="policy-date">Jun 2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Bulletin of the Atomic Scientists</p>
+          </td>
+          <td><span class="policy-type">Scientific / Policy</span></td>
+          <td><p class="policy-action">Cited mirror life as a contributing factor in advancing the 2026 Doomsday Clock — placing it alongside nuclear and climate risks in the threat landscape.</p></td>
+          <td><span class="badge badge-monitoring">Monitoring</span></td>
+          <td><span class="policy-date">Jan 2026</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Alfred P. Sloan Foundation</p>
+          </td>
+          <td><span class="policy-type">Funder</span></td>
+          <td><p class="policy-action">Publicly committed to not funding research toward the creation of mirror organisms.</p></td>
+          <td><span class="badge badge-refused">Funding Refused</span></td>
+          <td><span class="policy-date">2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Renaissance Philanthropy</p>
+            <a href="https://www.renaissancephilanthropy.org/news-and-insights/why-we-wont-fund-research-towards-the-creation-of-mirror-organisms" target="_blank" rel="noopener" style="font-size:0.75rem">Statement &rarr;</a>
+          </td>
+          <td><span class="policy-type">Funder</span></td>
+          <td><p class="policy-action">Published formal statement explaining decision not to fund mirror organism creation research.</p></td>
+          <td><span class="badge badge-refused">Funding Refused</span></td>
+          <td><span class="policy-date">2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Carnegie Endowment for International Peace</p>
+            <a href="https://carnegieendowment.org/posts/2025/10/mirror-life-bacteria-risks-prevention" target="_blank" rel="noopener" style="font-size:0.75rem">Policy paper &rarr;</a>
+          </td>
+          <td><span class="policy-type">Policy / Think Tank</span></td>
+          <td><p class="policy-action">Published: "Prevention Beats Nonproliferation" — arguing for front-end prevention of mirror organism creation as more tractable than post-creation containment.</p></td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><span class="policy-date">Oct 2025</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Centre for Long-Term Resilience (CLTR)</p>
+            <a href="https://www.longtermresilience.org/reports/gap-consolidation-of-the-mirror-life-evidence-base/" target="_blank" rel="noopener" style="font-size:0.75rem">Gap analysis &rarr;</a>
+          </td>
+          <td><span class="policy-type">Policy Research (UK)</span></td>
+          <td><p class="policy-action">Published gap analysis of the mirror life evidence base — identifying areas requiring further research to strengthen or update risk assessments.</p></td>
+          <td><span class="badge badge-monitoring">Monitoring</span></td>
+          <td><span class="policy-date">Jan 2026</span></td>
+        </tr>
+        <tr>
+          <td>
+            <p class="policy-org">Mirror Biology Dialogues Fund (MBDF)</p>
+            <a href="https://www.mbdialogues.org" target="_blank" rel="noopener" style="font-size:0.75rem">MBDF website &rarr;</a>
+          </td>
+          <td><span class="policy-type">Coordinating Body</span></td>
+          <td><p class="policy-action">Central coordinating body for mirror life governance. Funds conferences, international dialogue, and scientific review processes.</p></td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><span class="policy-date">Ongoing</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <span class="section-label">Section 06</span>
+    <h2>Resources</h2>
+    <p>A curated bibliography of primary papers, policy documents, and substantive media coverage. Every link verified against primary sources.</p>
+
+    <div class="resource-category">
+      <h3>Primary Papers</h3>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Confronting risks of mirror life</p>
+          <p class="resource-meta">Adamala et al. (38 authors) — <em>Science</em> 386, 1351–1353 — December 2024 — DOI: 10.1126/science.ads9158</p>
+        </div>
+        <div>
+          <a class="resource-link" href="https://www.science.org/doi/10.1126/science.ads9158" target="_blank" rel="noopener">Science.org &rarr;</a><br>
+          <a class="resource-link" href="https://www.science.org/stoken/author-tokens/ST-2327/full" target="_blank" rel="noopener">Open access &rarr;</a>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Technical report on mirror bacteria: Feasibility and risks</p>
+          <p class="resource-meta">Adamala et al. — Stanford Digital Repository — December 2024 — DOI: 10.25740/cv716pj4036</p>
+        </div>
+        <a class="resource-link" href="https://purl.stanford.edu/cv716pj4036" target="_blank" rel="noopener">Stanford &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror of the unknown: should research on mirror-image molecular biology be stopped?</p>
+          <p class="resource-meta">Ting Zhu — <em>Nature</em> 645, 588–591 — September 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.nature.com/articles/d41586-025-02912-0" target="_blank" rel="noopener">Nature &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror-image T7 transcription of chirally inverted RNA</p>
+          <p class="resource-meta">Xu &amp; Zhu — <em>Science</em> 378, 405–412 — 2022</p>
+        </div>
+        <a class="resource-link" href="https://www.science.org/doi/10.1126/science.add4149" target="_blank" rel="noopener">Science &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Nature debate: mirror life risks</p>
+          <p class="resource-meta"><em>Nature</em> — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.nature.com/articles/d41586-025-02902-2" target="_blank" rel="noopener">Nature &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="resource-category">
+      <h3>Policy Documents</h3>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">UNESCO International Bioethics Committee — Mirror Life Recommendation</p>
+          <p class="resource-meta">UNESCO — 2025 — Recommends global moratorium</p>
+        </div>
+        <a class="resource-link" href="https://unesdoc.unesco.org/ark:/48223/pf0000395064" target="_blank" rel="noopener">UNESCO &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Life: Biosafety/Biosecurity Oversight Considerations</p>
+          <p class="resource-meta">U.S. Congressional Research Service — February 2026</p>
+        </div>
+        <a class="resource-link" href="https://www.congress.gov/crs-product/IF12883" target="_blank" rel="noopener">Congress.gov &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">UK Government Office for Science — Mirror Life</p>
+          <p class="resource-meta">UK Government — January 2025 — Expert roundtable outcomes</p>
+        </div>
+        <a class="resource-link" href="https://www.gov.uk/government/publications/mirror-life" target="_blank" rel="noopener">GOV.UK &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Prevention Beats Nonproliferation</p>
+          <p class="resource-meta">Carnegie Endowment for International Peace — October 2025</p>
+        </div>
+        <a class="resource-link" href="https://carnegieendowment.org/posts/2025/10/mirror-life-bacteria-risks-prevention" target="_blank" rel="noopener">Carnegie &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Gap Consolidation of the Mirror Life Evidence Base</p>
+          <p class="resource-meta">Centre for Long-Term Resilience (CLTR) — January 2026</p>
+        </div>
+        <a class="resource-link" href="https://www.longtermresilience.org/reports/gap-consolidation-of-the-mirror-life-evidence-base/" target="_blank" rel="noopener">CLTR &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Why We Won't Fund Research Towards the Creation of Mirror Organisms</p>
+          <p class="resource-meta">Renaissance Philanthropy — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.renaissancephilanthropy.org/news-and-insights/why-we-wont-fund-research-towards-the-creation-of-mirror-organisms" target="_blank" rel="noopener">RPhil &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Expert Statement on Mirror Life Risks (96 signatories)</p>
+          <p class="resource-meta">Rice University — February 2025</p>
+        </div>
+        <a class="resource-link" href="https://repository.rice.edu/server/api/core/bitstreams/03831782-2fe2-4b00-82ef-781e9c8a0353/content" target="_blank" rel="noopener">Rice &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Life: RAND Forecasting Initiative Analysis</p>
+          <p class="resource-meta">RAND Forecasting Initiative — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.randforecastinginitiative.org/rfi-blog/mirror-life" target="_blank" rel="noopener">RAND/RFI &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="resource-category">
+      <h3>Media Coverage</h3>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Scientists Call for Halt on Mirror Life Microbe Research</p>
+          <p class="resource-meta">New York Times — December 2024</p>
+        </div>
+        <a class="resource-link" href="https://www.nytimes.com/2024/12/12/science/mirror-life-microbes-research.html" target="_blank" rel="noopener">NYT &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">'Unprecedented risk to life on Earth': scientists call for halt on mirror life microbe research</p>
+          <p class="resource-meta">The Guardian — December 2024</p>
+        </div>
+        <a class="resource-link" href="https://www.theguardian.com/science/2024/dec/12/unprecedented-risk-to-life-on-earth-scientists-call-for-halt-on-mirror-life-microbe-research" target="_blank" rel="noopener">Guardian &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Creating Mirror Life Could Be Disastrous, Scientists Warn</p>
+          <p class="resource-meta">Scientific American — December 2024</p>
+        </div>
+        <a class="resource-link" href="https://www.scientificamerican.com/article/creating-mirror-life-could-be-disastrous-scientists-warn/" target="_blank" rel="noopener">Sci Am &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Scientists Abandon Dream of Creating Mirror Life, Which Could Turn Into a Nightmare</p>
+          <p class="resource-meta">El País — March 2025</p>
+        </div>
+        <a class="resource-link" href="https://english.elpais.com/science-tech/2025-03-04/scientists-abandon-dream-of-creating-mirror-life-which-could-turn-into-a-nightmare.html" target="_blank" rel="noopener">El País &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Life Risks, Benefits, Bacteria — Catastrophic Biology</p>
+          <p class="resource-meta">Vox — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.vox.com/future-perfect/464356/mirror-life-risks-benefits-bacteria-catastrophic-biology" target="_blank" rel="noopener">Vox &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Scientists Weigh the Risks of Mirror Life</p>
+          <p class="resource-meta">Smithsonian Magazine — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.smithsonianmag.com/smart-news/scientists-weigh-the-risks-of-mirror-life-synthetic-molecules-with-a-reverse-version-of-lifes-building-blocks-180987360/" target="_blank" rel="noopener">Smithsonian &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror-image life: Inside the discussion at Institut Pasteur</p>
+          <p class="resource-meta">Institut Pasteur — 2025</p>
+        </div>
+        <a class="resource-link" href="https://www.pasteur.fr/en/research-journal/news/mirror-life-inside-discussion" target="_blank" rel="noopener">Pasteur &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Bacteria: An AMR Threat of Unprecedented Magnitude</p>
+          <p class="resource-meta">AMR.Solutions — December 2024</p>
+        </div>
+        <a class="resource-link" href="https://amr.solutions/2024/12/12/mirror-bacteria-an-amr-threat-of-unprecedented-magnitude/" target="_blank" rel="noopener">AMR &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Researchers Call for Global Discussion About Possible Risks from Mirror Bacteria</p>
+          <p class="resource-meta">Wyss Institute / Harvard — December 2024</p>
+        </div>
+        <a class="resource-link" href="https://wyss.harvard.edu/news/researchers-call-for-global-discussion-about-possible-risks-from-mirror-bacteria/" target="_blank" rel="noopener">Wyss &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Life: Slippery Slope and Decision Points</p>
+          <p class="resource-meta">Issues in Science &amp; Technology — 2025</p>
+        </div>
+        <a class="resource-link" href="https://issues.org/mirror-life-slippery-slope-decision-points/" target="_blank" rel="noopener">Issues &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">AAI Members Among Those Calling for a Stop to Mirror Life Research</p>
+          <p class="resource-meta">American Association of Immunologists — January 2025</p>
+        </div>
+        <a class="resource-link" href="https://news.aai.org/2025/01/22/aai-members-among-those-calling-for-a-stop-to-mirror-life-research/" target="_blank" rel="noopener">AAI &rarr;</a>
+      </div>
+
+      <div class="resource-item">
+        <div>
+          <p class="resource-title">Mirror Life — Centre for Future Generations</p>
+          <p class="resource-meta">Centre for Future Generations — 2025</p>
+        </div>
+        <a class="resource-link" href="https://cfg.eu/mirror-life/" target="_blank" rel="noopener">CFG &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="section-label">Section 07</span>
+    <h2>About Mirror Life Watch</h2>
+
+    <div class="about-grid">
+      <div>
+        <h3>Mission</h3>
+        <p>Mirror Life Watch is a public interest resource tracking the scientific and policy debate around synthetic mirror-life biosecurity risks. We serve frontline biosecurity researchers, policymakers, science journalists, and informed members of the public who need fast access to high-quality, verified information.</p>
+
+        <p>The site is modelled on the spirit of the Bulletin of the Atomic Scientists meeting the analytical rigour of Our World in Data: calm, authoritative, data-led, and regularly updated as the situation develops.</p>
+
+        <h3 style="margin-top:1.5rem;">Editorial Approach</h3>
+        <p><strong>Accuracy first.</strong> Every fact on this site traces to a verified primary source. We do not invent, extrapolate, or sensationalise. Where uncertainty exists, we say so.</p>
+
+        <p><strong>Both sides, fairly represented.</strong> The scientific debate includes dissenting voices — notably Ting Zhu (Westlake University), who argues risks are theoretical and governance timelines are premature. We present these arguments in full and in context.</p>
+
+        <p><strong>Molecules vs. organisms.</strong> The most important nuance in this debate: mirror <em>molecules</em> have legitimate and valuable medical applications. The moratorium under discussion specifically targets mirror <em>organisms</em> — self-replicating entities. We maintain this distinction consistently throughout the site.</p>
+
+        <p><strong>No sensationalism.</strong> We do not use the terms "doomsday," "apocalypse," or "existential threat" editorially. When other parties use such language (e.g., the Bulletin of the Atomic Scientists), we report it accurately and in context.</p>
+
+        <h3 style="margin-top:1.5rem;">Contribute / Contact</h3>
+        <p>If you have verified information about a new policy development, published paper, institutional statement, or correction, you can flag it via the GitHub repository for this site.</p>
+        <p><a href="https://github.com/notOccupanther/mirrorlife-watch" target="_blank" rel="noopener">github.com/notOccupanther/mirrorlife-watch &rarr;</a></p>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3 style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:0.75rem;">Current Consensus (March 2026)</h3>
+          <p style="font-size:0.85rem; margin-bottom:0.5rem;">Scientific and policy consensus is <strong style="color:var(--text-primary);">strongly in favour</strong> of preventing mirror organism creation, while allowing mirror-molecule research to continue.</p>
+          <ul style="list-style:none; font-size:0.82rem; color:var(--text-secondary);">
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ 38 original signatories including 2 Nobel laureates</li>
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ 96 additional experts endorsed statement</li>
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ UNESCO recommends global moratorium</li>
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ UK Government recommends prevention</li>
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ Germany ZKBS: serious risks confirmed</li>
+            <li style="padding:0.3rem 0; border-bottom:1px solid var(--border);">✓ Multiple funders refuse to fund</li>
+            <li style="padding:0.3rem 0;">✓ Paris &amp; Manchester conferences aligned</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:0.75rem;">Key Distinction</h3>
+          <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong style="color:var(--green);">Mirror molecules</strong> — beneficial medical applications. L-RNA aptamers in clinical trials. Mirror peptide drugs in development. Research continues. Not in scope of proposed moratorium.</p>
+          <p style="font-size:0.83rem; color:var(--text-secondary); margin:0;"><strong style="color:var(--red);">Mirror organisms</strong> — self-replicating entities. Subject of moratorium call. Not yet created. 10–30 year estimated timeline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Mirror Life Watch &mdash; Public interest biosecurity information &mdash; All content verified against primary sources &mdash; Last updated 8 March 2026</p>
+  <p style="margin-top:0.4rem;"><a href="https://github.com/notOccupanther/mirrorlife-watch">GitHub</a> &middot; <a href="https://www.science.org/doi/10.1126/science.ads9158">Primary paper</a> &middot; <a href="https://www.mbdialogues.org">MBDF</a></p>
+</footer>
+
+<script>
+var hamburgerBtn = document.getElementById('hamburgerBtn');
+var mobileMenu = document.getElementById('mobileMenu');
+
+hamburgerBtn.addEventListener('click', function() {
+  mobileMenu.classList.toggle('open');
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+}
+
+document.addEventListener('click', function(e) {
+  if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+    mobileMenu.classList.remove('open');
+  }
+});
+</script>
+
+</body>
+</html>
